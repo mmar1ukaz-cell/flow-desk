@@ -109,6 +109,39 @@ select{appearance:none;padding-right:26px;background-image:url("data:image/svg+x
 #sb{display:flex;justify-content:space-between;gap:12px;padding:6px 14px;font-size:11px;color:var(--mut);border-top:1px solid var(--line);background:var(--panel);font-variant-numeric:tabular-nums}
 #sb1 span{margin-right:18px}
 @media (max-width:900px){.hm{height:240px}#sb{flex-wrap:wrap}}
+:root[data-theme="dark"]{--bg:#0f1216;--panel:#161a20;--line:#252b34;--tx:#d3d8e0;--mut:#78818e;--up:#35b67a;--dn:#e5504f;--acc:#3d8bfd;--poc:#e9b949}
+body{background:var(--bg)}
+header{background:var(--panel)}
+header::after,.ph::before{display:none}
+.p{background:var(--panel);box-shadow:none;border-radius:4px;border-color:var(--line)}
+.ph{height:26px;font-size:11.5px;background:color-mix(in srgb,var(--bg) 70%,var(--panel))}
+#px.up,#px.dn{text-shadow:none}
+#fp,#cv{cursor:crosshair}
+.ctl #tf{display:none}
+.tb{display:flex;align-items:center;gap:4px;height:40px;padding:0 10px;flex:0 0 auto;white-space:nowrap;background:color-mix(in srgb,var(--panel) 86%,#fff);border-bottom:1px solid var(--line)}
+.tb .grip{width:10px;height:16px;margin-right:8px;opacity:.55;background:radial-gradient(circle,var(--mut) 1.2px,transparent 1.7px) 0 0/5px 5px}
+.sy2{font-weight:700;font-size:13px;margin-right:2px}
+.mu{color:var(--mut);font-size:12px}
+.tb button{height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 8px;border:0;border-radius:5px;background:transparent;color:var(--mut);font-weight:600;font-size:12.5px}
+.tb button:hover{background:color-mix(in srgb,var(--mut) 18%,transparent);color:var(--tx)}
+.tb button.on{background:color-mix(in srgb,var(--acc) 24%,transparent);color:var(--tx)}
+.tb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.tfs{display:flex;gap:2px;margin-left:12px}
+.tb .sp1{flex:1}
+.tb .tools{margin:0 6px 0 0;gap:2px}.tb .tools button{height:24px;padding:0 6px;font-size:11px}
+.dd{position:relative}
+.menu{position:absolute;top:34px;left:0;min-width:170px;display:none;flex-direction:column;gap:1px;padding:4px;z-index:15;background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.menu.open{display:flex}
+.menu button,.menu label{display:flex;align-items:center;gap:8px;width:100%;height:28px;padding:0 10px;border-radius:4px;font-size:12px;color:var(--tx);cursor:pointer}
+.menu label:hover{background:color-mix(in srgb,var(--mut) 16%,transparent)}
+.lgd{height:22px!important;background:transparent!important;border-bottom:0!important;font-size:11px;color:var(--mut)}
+.lgd .tools{display:none}
+main.ns{grid-template-columns:minmax(0,1fr) 124px;grid-template-areas:"fp vp" "hm vp" "cv vp"}
+main.ns .side{display:none}
+@media (max-width:900px){.tb{overflow-x:auto}}
+#fp:active,#cv:active{cursor:grabbing}
+.tools{display:flex;gap:4px;margin-left:12px}
+.tools button{height:20px;padding:0 7px;font-size:11px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -136,7 +169,26 @@ select{appearance:none;padding-right:26px;background-image:url("data:image/svg+x
 </header>
 <div id="note" class="note" hidden></div>
 <main>
- <section class="p fp"><div class="ph">Footprint <span><em class="lg" style="--c:var(--poc)">POC</em><em class="lg" style="--c:var(--acc)">Value area 70%</em><em class="lg" style="--c:var(--up)">Pirkėjų imbalance</em><em class="lg" style="--c:var(--dn)">Pardavėjų imbalance</em></span></div><div class="cw"><canvas id="fp"></canvas></div></section>
+ <section class="p fp"><div class="tb">
+ <span class="grip"></span><b class="sy2" id="sy2">#BTCUSDT</b><span class="mu" id="lots">Grupė 5</span>
+ <div class="tfs" id="tfq"></div>
+ <div class="dd"><button type="button" class="ib" id="tfm" title="Daugiau intervalų"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button><div class="menu" id="tfmenu"></div></div>
+ <button type="button" id="ctype" title="Footprint / Žvakės"><svg viewBox="0 0 16 16"><path d="M3 3v10M3 6h2M3 10H1M8 2v12M8 5h2M8 11H6M13 4v9M13 7h2M13 10h-2"/></svg></button>
+ <div class="dd"><button type="button" id="indb"><svg viewBox="0 0 16 16"><path d="M2 13V3M2 13h12M4 10l3-3 2 2 4-5"/></svg>Indicators</button>
+  <div class="menu" id="indm"><label><input type="checkbox" data-i="poc" checked>POC (Point of Control)</label><label><input type="checkbox" data-i="va" checked>Value Area 70%</label><label><input type="checkbox" data-i="imb" checked>Imbalance ir stacked</label></div></div>
+ <button type="button" id="bgrid" class="on" title="Tinklelis"><svg viewBox="0 0 16 16"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button>
+ <button type="button" id="bside" class="on" title="Šonė juosta"><svg viewBox="0 0 16 16"><path d="M2 3h12v10H2zM10 3v10"/></svg></button>
+ <span class="sp1"></span>
+ <div class="tools" id="tools"><button type="button" data-a="tz-" title="Laiko skalė −">T−</button><button type="button" data-a="tz+" title="Laiko skalė +">T+</button><button type="button" data-a="pz-" title="Kainų skalė −">P−</button><button type="button" data-a="pz+" title="Kainų skalė +">P+</button><button type="button" id="auto" class="on" data-a="auto" title="Auto Scale">Auto</button></div>
+ <button type="button" id="bxh" class="on" title="Kryžiukas"><svg viewBox="0 0 16 16"><path d="M8 1v5M8 10v5M1 8h5M10 8h5"/></svg></button>
+ <button type="button" id="blink" title="Kopijuoti nuorodą"><svg viewBox="0 0 16 16"><path d="M6.5 9.5l3-3M5 8L3.5 9.5a2.1 2.1 0 003 3L8 11M11 8l1.5-1.5a2.1 2.1 0 00-3-3L8 5"/></svg></button>
+ <button type="button" id="bshot" title="Ekrano nuotrauka"><svg viewBox="0 0 16 16"><path d="M2 5h3l1-2h4l1 2h3v8H2zM8 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg></button>
+ <button type="button" id="bnow" title="Į dabarties barą"><svg viewBox="0 0 16 16"><path d="M2 4h12v10H2zM2 7h12M5 2v3M11 2v3"/></svg></button>
+ <span class="mu" id="mk">FUT</span>
+ <button type="button" id="bfs" title="Per visaą ekraną"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+ <button type="button" id="brst" title="Atstatyti vaizdą"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 105-5H5M5 1L3 3l2 2"/></svg></button>
+</div><div class="ph lgd">Footprint <span><em class="lg" style="--c:var(--poc)">POC</em><em class="lg" style="--c:var(--acc)">Value area 70%</em><em class="lg" style="--c:var(--up)">Pirkėjų imbalance</em><em class="lg" style="--c:var(--dn)">Pardavėjų imbalance</em></span>
+ <div class="tools" id="tools"><button type="button" data-a="tz-" title="Laiko skalė −">T−</button><button type="button" data-a="tz+" title="Laiko skalė +">T+</button><button type="button" data-a="pz-" title="Kainų skalė −">P−</button><button type="button" data-a="pz+" title="Kainų skalė +">P+</button><button type="button" id="auto" class="on" data-a="auto" title="Auto Scale">Auto</button><button type="button" data-a="now" title="Grįžti į dabartį">Dabar</button></div></div><div class="cw"><canvas id="fp"></canvas></div></section>
  <section class="p hm"><div class="ph">Liquidity heatmap <span>Binance knyga, burbulai = sandoriai</span></div><div class="cw"><canvas id="hm"></canvas></div></section>
  <section class="p cv"><div class="ph">CVD ir delta <span>sinchronizuota su footprint</span></div><div class="cw"><canvas id="cv"></canvas></div></section>
  <section class="p vp"><div class="ph">Volume Profile</div><div class="cw"><canvas id="vp"></canvas></div></section>
@@ -152,8 +204,8 @@ select{appearance:none;padding-right:26px;background-image:url("data:image/svg+x
 (()=>{
 const $=s=>document.querySelector(s);
 const SY={BTCUSDT:{g:[1,5,10,25],gi:1,base:97000},ETHUSDT:{g:[0.1,0.5,1,2],gi:1,base:3600},SOLUSDT:{g:[0.01,0.05,0.1,0.25],gi:1,base:210}};
-const S={sym:'BTCUSDT',mkt:'fut',src:'live',tf:15,gi:1,R:3,trades:[],bars:[],tape:[],book:{b:[],a:[]},last:0,pl:0,conn:0,mode:'',msgs:0,rate:0,lat:-1,lastMsg:0,mx:-1,my:-1,dirty:1,cd:1,snd:0,quiet:0,fails:0,liqL:0,liqS:0,hm:[]};
-const BW=96,AX=62,FT=48,TP=8,MONO='"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const S={sym:'BTCUSDT',mkt:'fut',src:'live',tf:60,gi:1,R:3,trades:[],bars:[],tape:[],book:{b:[],a:[]},last:0,pl:0,conn:0,mode:'',msgs:0,rate:0,lat:-1,lastMsg:0,mx:-1,my:-1,dirty:1,cd:1,snd:0,quiet:0,fails:0,liqL:0,liqS:0,hm:[],off:0,dg:null,kb:[],kbtf:0,vs:0,ld:0,auto:true,ctr:0,rhv:13,cur:[0,13],px:0,ind:{poc:1,va:1,imb:1},cm:0,grid:1,xh:1};
+let BW=96;const AX=62,FT=48,TP=8,MONO='"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
 const tick=()=>SY[S.sym].g[S.gi];
 const dec=()=>{const t=String(tick());return t.includes('.')?t.split('.')[1].length:0};
 const ix=p=>Math.round(p/tick());
@@ -171,7 +223,7 @@ function bin(t){
  if(!b||k>b.k){
   if(b&&!S.quiet)checkStack(b);
   b={k,o:i,h:i,l:i,c:i,cells:new Map(),bid:0,ask:0};
-  S.bars.push(b);if(S.bars.length>300)S.bars.shift();
+  S.bars.push(b);if(S.off>0&&!S.quiet)S.off++;if(S.bars.length>6000)S.bars.shift();
  }else if(k<b.k)return;
  b.c=i;if(i>b.h)b.h=i;if(i<b.l)b.l=i;
  let c=b.cells.get(i);if(!c){c=[0,0];b.cells.set(i,c)}
@@ -201,7 +253,9 @@ function checkStack(b){
  if(m.ra.length)toast('Stacked imbalance pirkėjų pusėje: '+Math.max(...m.ra.map(r=>r[1]-r[0]+1))+' lygiai','up');
  if(m.rb.length)toast('Stacked imbalance pardavėjų pusėje: '+Math.max(...m.rb.map(r=>r[1]-r[0]+1))+' lygiai','dn');
 }
-function rebuild(){S.bars=[];S.quiet=1;S.trades.forEach(bin);S.quiet=0;S.dirty=1}
+function rebuild(){S.bars=[];S.quiet=1;S.trades.forEach(bin);S.quiet=0;
+ if(S.kbtf===S.tf&&S.kb.length){const f=S.bars.length?S.bars[0].k:1e15;S.bars=S.kb.filter(b=>b.k<f).map(b=>({k:b.k,o:ix(b.o),h:ix(b.h),l:ix(b.l),c:ix(b.c),cells:new Map(),bid:b.bid,ask:b.ask,kl:1})).concat(S.bars)}
+ S.dirty=1}
 function ingest(t){
  S.trades.push(t);if(S.trades.length>300000)S.trades.splice(0,50000);
  bin(t);S.last=t[1];S.msgs++;
@@ -214,7 +268,7 @@ function ingest(t){
 /* ---------- feeds ---------- */
 function status(m,txt,note){S.mode=m;const e=$('#st');e.className='pill '+m;e.textContent=txt;$('#note').hidden=!note;$('#note').textContent=note||''}
 function stop(){S.conn++;clearInterval(S.simT);try{if(S.ws){S.ws.onclose=null;S.ws.close()}}catch(e){}S.ws=null}
-function reset(){S.trades=[];S.bars=[];S.tape=[];S.hm=[];S.liqL=0;S.liqS=0;S.book={b:[],a:[]};S.last=0;S.dirty=1}
+function reset(){S.trades=[];S.bars=[];S.tape=[];S.hm=[];S.kb=[];S.off=0;S.auto=true;ab();S.liqL=0;S.liqS=0;S.book={b:[],a:[]};S.last=0;S.dirty=1}
 function start(){stop();S.fails=0;if(S.src==='sim')sim('');else live()}
 function live(){
  const id=S.conn,s=S.sym.toLowerCase(),fut=S.mkt==='fut';
@@ -229,7 +283,7 @@ function live(){
   let m;try{m=JSON.parse(e.data)}catch(x){return}
   const d=m.data;if(!d)return;
   S.lastMsg=Date.now();
-  if(!got){got=1;clearTimeout(to);S.fails=0;status('live','Binance '+(fut?'Futures':'Spot'));hist(id,fut)}
+  if(!got){got=1;clearTimeout(to);S.fails=0;status('live','Binance '+(fut?'Futures':'Spot'));hist(id,fut);loadKl()}
   if(d.e==='aggTrade'){S.lat=Math.max(0,Date.now()-d.E);ingest([d.T,+d.p,+d.q,d.m?-1:1])}
   else if(d.e==='forceOrder'){const o=d.o,n=+o.q*(+o.ap>0?+o.ap:+o.p);if(o.S==='SELL')S.liqL+=n;else S.liqS+=n;if(n>=250000)toast('Likvidacija: '+(o.S==='SELL'?'long':'short')+' $'+(n/1e3).toFixed(0)+'k',o.S==='SELL'?'dn':'up')}else{const b=d.b||d.bids,a=d.a||d.asks;if(b&&a)S.book={b:b.map(x=>[+x[0],+x[1]]),a:a.map(x=>[+x[0],+x[1]])}}
  };
@@ -244,17 +298,42 @@ function live(){
 async function hist(id,fut){
  try{
   const u=(fut?'https://fapi.binance.com/fapi/v1':'https://api.binance.com/api/v3')+'/aggTrades?limit=1000&symbol='+S.sym;
-  const r=await fetch(u);if(!r.ok||S.conn!==id)return;
-  const j=await r.json(),f=S.trades.length?S.trades[0][0]:Infinity;
+  let r=await fetch(u);if(!r.ok||S.conn!==id)return;let j=await r.json();
+  for(let p=0;p<25&&j.length&&j[0].a>0;p++){const q=await fetch(u.replace('limit=1000','limit=1000&fromId='+Math.max(0,j[0].a-1000)));if(!q.ok||S.conn!==id)break;const m=await q.json();if(!m.length)break;j=m.filter(x=>x.a<j[0].a).concat(j)}
+  const f=S.trades.length?S.trades[0][0]:Infinity;
   S.trades=j.map(x=>[x.T,+x.p,+x.q,x.m?-1:1]).filter(x=>x[0]<f).concat(S.trades);
   rebuild();
  }catch(e){}
+}
+const KI={60:'1m',180:'3m',300:'5m',900:'15m',1800:'30m',3600:'1h'};
+async function loadKl(){
+ const id=S.conn,tf=S.tf,iv=KI[tf];S.kb=[];S.kbtf=tf;
+ if(!iv||S.mode!=='live')return rebuild();
+ const fut=S.mkt==='fut',base=fut?'https://fapi.binance.com/fapi/v1':'https://api.binance.com/api/v3',lim=fut?1500:1000;
+ let end=Date.now(),out=[];
+ try{for(let p=0;p<3&&out.length<2400;p++){const r=await fetch(base+'/klines?symbol='+S.sym+'&interval='+iv+'&limit='+lim+'&endTime='+end);if(!r.ok||S.conn!==id||S.tf!==tf)return;const j=await r.json();if(!j.length)break;out=j.concat(out);end=j[0][0]-1}}catch(e){}
+ if(S.conn!==id||S.tf!==tf)return;
+ S.kb=out.map(r=>{const a=+r[9];return{k:Math.floor(r[0]/(tf*1000)),o:+r[1],h:+r[2],l:+r[3],c:+r[4],bid:+r[5]-a,ask:a}});rebuild();
+}
+async function more(){
+ if(S.ld||!S.kb.length||S.kbtf!==S.tf||S.kb.length>20000)return;
+ S.ld=1;const id=S.conn,tf=S.tf,f=S.kb[0];
+ try{let add=[];
+  if(S.mode==='sim'){const t0=SY[S.sym].g[0],sc=t0*6*Math.sqrt(tf/15);let p=f.o;for(let i=1;i<=1000;i++){const c=p,o=c-(Math.random()-.5)*sc*2,v=5+Math.random()*40,a=v*(.3+Math.random()*.4);add.unshift({k:f.k-i,o,h:Math.max(o,c)+Math.random()*sc,l:Math.min(o,c)-Math.random()*sc,c,bid:v-a,ask:a});p=o}}
+  else if(KI[tf]){const fut=S.mkt==='fut',r=await fetch((fut?'https://fapi.binance.com/fapi/v1':'https://api.binance.com/api/v3')+'/klines?symbol='+S.sym+'&interval='+KI[tf]+'&limit='+(fut?1500:1000)+'&endTime='+(f.k*tf*1000-1));if(r.ok){const j=await r.json();add=j.map(r=>{const a=+r[9];return{k:Math.floor(r[0]/(tf*1000)),o:+r[1],h:+r[2],l:+r[3],c:+r[4],bid:+r[5]-a,ask:a}})}}
+  if(add.length&&S.conn===id&&S.tf===tf){S.kb=add.concat(S.kb);rebuild()}
+ }catch(e){}finally{S.ld=0}
+}
+function simHist(){
+ const t0=SY[S.sym].g[0],tf=S.tf,k0=Math.floor(Date.now()/(tf*1000)),sc=t0*6*Math.sqrt(tf/15);let p=S.last,out=[];
+ for(let i=1;i<=2000;i++){const c=p,o=c-(Math.random()-.5)*sc*2,h=Math.max(o,c)+Math.random()*sc,l=Math.min(o,c)-Math.random()*sc,v=5+Math.random()*40,a=v*(.3+Math.random()*.4);out.unshift({k:k0-i,o,h,l,c,bid:v-a,ask:a});p=o}
+ S.kb=out;S.kbtf=tf;rebuild();
 }
 function sim(why){
  stop();
  const id=S.conn,t0=SY[S.sym].g[0];
  status('sim','Simuliatorius',why==='fb'?'Binance šioje aplinkoje nepasiekiamas (tinklas arba CSP), todėl rodomas simuliatorius. Atidarykite failą lokaliai naršyklėje, kad matytumėte tiesioginius Binance duomenis.':'');
- S.lat=-1;if(!S.last)S.last=SY[S.sym].base;
+ S.lat=-1;if(!S.last)S.last=SY[S.sym].base;simHist();
  let dr=0;
  S.simT=setInterval(()=>{
   if(S.conn!==id)return;
@@ -277,7 +356,7 @@ setInterval(()=>{if(S.mode==='live'&&Date.now()-S.lastMsg>10000&&S.ws)try{S.ws.c
 let C;
 function colors(){const s=getComputedStyle(document.documentElement),g=n=>s.getPropertyValue(n).trim();C={bg:g('--panel'),line:g('--line'),tx:g('--tx'),mut:g('--mut'),up:g('--up'),dn:g('--dn'),acc:g('--acc'),poc:g('--poc')}}
 function fit(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,r.width,r.height]}
-function lay(W){const n=Math.max(1,Math.floor((W-AX)/BW)),v=S.bars.slice(-n);return{v,x0:W-AX-v.length*BW}}
+function lay(W){const L=S.bars.length,n=Math.ceil((W-AX)/BW)+2;S.off=Math.max(0,Math.min(S.off,L-1));if(S.off===0&&S.px>0)S.px=0;const E=L-S.off,s=Math.max(0,E-n),v=S.bars.slice(s,Math.min(L,E+1));S.vs=s;if(s<30&&S.kb.length)setTimeout(more,0);return{v,x0:W-AX+S.px-(E-s)*BW}}
 
 function drawFP(){
  const[x,W,H]=fit($('#fp'));x.clearRect(0,0,W,H);
@@ -285,15 +364,16 @@ function drawFP(){
  if(!v.length){x.fillStyle=C.mut;x.font='13px system-ui';x.textAlign='center';x.fillText('Laukiama sandorių…',W/2,H/2);return}
  let hi=-1e15,lo=1e15,mx=1e-9;
  for(const b of v){if(b.h>hi)hi=b.h;if(b.l<lo)lo=b.l;for(const c of b.cells.values())mx=Math.max(mx,c[0]+c[1])}
- const ah=H-FT-TP,rows=hi-lo+3,rh=Math.max(13,Math.min(22,ah/rows)),li=ix(S.last||v[v.length-1].c);
- const top=rows*rh<=ah?hi+1:li+Math.floor(ah/rh/2),Y=i=>TP+(top-i)*rh,nr=Math.floor(ah/rh);
+ const ah=H-FT-TP,rows=hi-lo+3,rh=S.auto?Math.max(13,Math.min(22,ah/rows)):S.rhv,li=ix(S.off?v[v.length-1].c:(S.last||v[v.length-1].c));
+ const tfl=!S.auto?S.ctr+ah/rh/2:(rows*rh<=ah?hi+1:li+Math.floor(ah/rh/2)),top=Math.ceil(tfl),Y=i=>TP+(tfl-i)*rh,nr=Math.floor(ah/rh)+1;S.cur=[tfl-ah/rh/2,rh];
  x.save();x.beginPath();x.rect(0,0,W-AX,H-FT);x.clip();
  x.fillStyle=C.line;x.globalAlpha=.3;
- for(let k=0;k<=nr;k++)x.fillRect(0,Y(top-k)+rh-.5,W-AX,1);
+ if(S.grid)for(let k=0;k<=nr;k++)x.fillRect(0,Y(top-k)+rh-.5,W-AX,1);
  x.globalAlpha=1;
  v.forEach((b,n)=>{
-  const bx=x0+n*BW,m=imb(b),p=prof(b),cc=b.c>=b.o?C.up:C.dn,cx0=bx+12,cw=BW-16,mid=cx0+cw/2;
+  const bx=x0+n*BW,m=S.ind.imb?imb(b):{A:new Set(),B:new Set(),ra:[],rb:[]},p=prof(b),cc=b.c>=b.o?C.up:C.dn,cx0=bx+12,cw=BW-16,mid=cx0+cw/2;
   x.fillStyle=C.line;x.fillRect(bx+BW-1,0,1,H);
+  if(b.kl||S.cm){x.fillStyle=cc;x.fillRect(bx+BW/2,Y(b.h)+rh/2,1,(b.h-b.l)*rh);x.fillRect(bx+BW*.3,Y(Math.max(b.o,b.c)),BW*.4,Math.max(2,(Math.abs(b.c-b.o)+1)*rh));return}
   x.fillStyle=cc;x.fillRect(bx+5,Y(b.h)+rh/2,1,(b.h-b.l)*rh);
   x.fillRect(bx+3,Y(Math.max(b.o,b.c)),5,Math.max(2,(Math.abs(b.c-b.o)+1)*rh));
   x.font='11px '+MONO;
@@ -303,11 +383,11 @@ function drawFP(){
    if(t>0){x.globalAlpha=Math.min(.42,.04+.36*t/mx);x.fillStyle=c[1]>=c[0]?C.up:C.dn;x.fillRect(cx0,y+.5,cw,rh-1);x.globalAlpha=1}
    if(m.A.has(i)){x.globalAlpha=.4;x.fillStyle=C.up;x.fillRect(mid,y+.5,cw/2,rh-1);x.globalAlpha=1}
    if(m.B.has(i)){x.globalAlpha=.4;x.fillStyle=C.dn;x.fillRect(cx0,y+.5,cw/2,rh-1);x.globalAlpha=1}
-   if(c[0]>0){x.font=(m.B.has(i)?'700 ':'400 ')+'11px '+MONO;x.fillStyle=C.tx;x.textAlign='right';x.fillText(fq(c[0]),mid-4,y+rh/2+4)}
-   if(c[1]>0){x.font=(m.A.has(i)?'700 ':'400 ')+'11px '+MONO;x.fillStyle=C.tx;x.textAlign='left';x.fillText(fq(c[1]),mid+4,y+rh/2+4)}
-   if(i===p.poc){x.strokeStyle=C.poc;x.lineWidth=1.3;x.strokeRect(cx0+.5,y+.5,cw-1,rh-1)}
+   if(c[0]>0&&BW>=70&&rh>=11){x.font=(m.B.has(i)?'700 ':'400 ')+'11px '+MONO;x.fillStyle=C.tx;x.textAlign='right';x.fillText(fq(c[0]),mid-4,y+rh/2+4)}
+   if(c[1]>0&&BW>=70&&rh>=11){x.font=(m.A.has(i)?'700 ':'400 ')+'11px '+MONO;x.fillStyle=C.tx;x.textAlign='left';x.fillText(fq(c[1]),mid+4,y+rh/2+4)}
+   if(i===p.poc&&S.ind.poc){x.strokeStyle=C.poc;x.lineWidth=1.3;x.strokeRect(cx0+.5,y+.5,cw-1,rh-1)}
   }
-  x.fillStyle=C.acc;x.fillRect(bx+9,Y(p.hi),2,(p.hi-p.lo+1)*rh);
+  if(S.ind.va){x.fillStyle=C.acc;x.fillRect(bx+9,Y(p.hi),2,(p.hi-p.lo+1)*rh)}
   x.fillStyle=C.up;m.ra.forEach(r=>x.fillRect(bx+BW-5,Y(r[1]),3,(r[1]-r[0]+1)*rh));
   x.fillStyle=C.dn;m.rb.forEach(r=>x.fillRect(bx+12,Y(r[1]),3,(r[1]-r[0]+1)*rh));
  });
@@ -316,7 +396,7 @@ function drawFP(){
  x.restore();
  /* footer */
  x.fillStyle=C.line;x.fillRect(0,H-FT,W,1);
- v.forEach((b,n)=>{const bx=x0+n*BW+BW/2,d=b.ask-b.bid;x.textAlign='center';
+ v.forEach((b,n)=>{const bx=x0+n*BW+BW/2,d=b.ask-b.bid;x.textAlign='center';if(BW<70)return;
   x.globalAlpha=.14;x.fillStyle=d>=0?C.up:C.dn;x.fillRect(bx-BW/2+5,H-FT+4,BW-10,16);x.globalAlpha=1;x.font='600 11px '+MONO;x.fillStyle=d>=0?C.up:C.dn;x.fillText('Δ '+sg(d),bx,H-FT+16);
   x.font='11px '+MONO;x.fillStyle=C.tx;x.fillText('V '+fq(b.ask+b.bid),bx,H-FT+30);
   x.fillStyle=C.mut;x.fillText(tm(b.k*S.tf*1000),bx,H-FT+44)});
@@ -325,11 +405,13 @@ function drawFP(){
  const st=Math.ceil(14/rh);x.font='11px '+MONO;x.fillStyle=C.mut;x.textAlign='left';
  for(let k=0;k<=nr;k+=st){const i=top-k;x.fillText(px(i),W-AX+7,Y(i)+rh/2+4)}
  x.fillStyle=C.acc;x.fillRect(W-AX,ly-9,AX,18);x.fillStyle='#fff';x.font='600 11px '+MONO;x.fillText(S.last.toFixed(dec()),W-AX+7,ly+4);
+ x.font='600 12px system-ui,sans-serif';x.textAlign='left';x.fillStyle=C.tx;x.fillText(S.sym+'  ·  '+(TFS.find(t=>t[0]===S.tf)||[0,''])[1]+'  ·  '+S.bars.length+' barų'+(S.off?'  ·  istorija (dukart spustelėkite, kad grrįžti)':''),10,18);
  /* crosshair */
  if(S.mx>=0&&S.mx<W-AX){
   x.strokeStyle=C.mut;x.setLineDash([3,3]);x.beginPath();x.moveTo(S.mx,0);x.lineTo(S.mx,H-FT);x.stroke();
+  const hb=v[Math.floor((S.mx-x0)/BW)];if(hb){const dd=new Date(hb.k*S.tf*1000),ts=String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0')+' '+dd.toTimeString().slice(0,8);x.setLineDash([]);x.fillStyle=C.tx;x.fillRect(S.mx-52,H-15,104,15);x.fillStyle=C.bg;x.font='600 11px '+MONO;x.textAlign='center';x.fillText(ts,S.mx,H-4);x.setLineDash([3,3])}
   if(S.my>=TP&&S.my<H-FT){x.beginPath();x.moveTo(0,S.my);x.lineTo(W-AX,S.my);x.stroke();x.setLineDash([]);
-   const i=top-Math.floor((S.my-TP)/rh);x.fillStyle=C.tx;x.fillRect(W-AX,S.my-9,AX,18);x.fillStyle=C.bg;x.font='600 11px '+MONO;x.textAlign='left';x.fillText(px(i),W-AX+7,S.my+4)}
+   const i=Math.ceil(tfl-(S.my-TP)/rh);x.fillStyle=C.tx;x.fillRect(W-AX,S.my-9,AX,18);x.fillStyle=C.bg;x.font='600 11px '+MONO;x.textAlign='left';x.fillText(px(i),W-AX+7,S.my+4)}
   x.setLineDash([]);
  }
 }
@@ -337,7 +419,7 @@ function drawFP(){
 function drawCVD(){
  const[x,W,H]=fit($('#cv'));x.clearRect(0,0,W,H);
  const{v,x0}=lay(W);if(!v.length)return;
- const all=S.bars,st=all.length-v.length;let base=0;
+ const all=S.bars,st=S.vs;let base=0;
  for(let i=0;i<st;i++)base+=all[i].ask-all[i].bid;
  const cv=[],ds=[];let a=base;
  for(const b of v){const d=b.ask-b.bid;a+=d;cv.push(a);ds.push(d)}
@@ -385,6 +467,7 @@ function hdr(){
  $('#dl').textContent=b?sg(b.ask-b.bid):'–';
  let c=0;for(const x of S.bars)c+=x.ask-x.bid;$('#cvd').textContent=S.bars.length?sg(c):'–';
  $('#rt').textContent=S.rate;$('#lt').textContent=S.lat<0?'–':S.lat+' ms';
+ $('#sy2').textContent='#'+S.sym;$('#lots').textContent='Grupė '+tick();$('#mk').textContent=S.mkt==='fut'?'FUT':'SPOT';
  const fm=n=>n>=1e6?(n/1e6).toFixed(2)+'M':(n/1e3).toFixed(0)+'k';
  $('#lq').textContent=S.mkt==='fut'&&S.mode==='live'?'$'+fm(S.liqL)+' / $'+fm(S.liqS):'–';
  $('#sb1').innerHTML='<span>'+S.sym+'</span><span>'+(S.mkt==='fut'?'USDT-M Futures':'Spot')+'</span><span>TF '+(TFS.find(t=>t[0]===S.tf)||[0,'?'])[1]+'</span><span>Grupė '+tick()+'</span><span>Imbalance '+S.R+':1</span>';
@@ -434,16 +517,55 @@ $('#mkt').onchange=e=>{S.mkt=e.target.value;reset();start()};
 $('#src').onchange=e=>{S.src=e.target.value;reset();start()};
 const TFS=[[1,'1s'],[5,'5s'],[15,'15s'],[30,'30s'],[60,'1m'],[180,'3m'],[300,'5m'],[900,'15m'],[1800,'30m'],[3600,'1h']];
 $('#tf').innerHTML=TFS.map(t=>'<button type="button" data-v="'+t[0]+'"'+(t[0]===S.tf?' class="on"':'')+'>'+t[1]+'</button>').join('');
-$('#tf').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tf=+b.dataset.v;[...$('#tf').children].forEach(c=>c.classList.toggle('on',c===b));rebuild()};
+$('#tf').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tf=+b.dataset.v;[...$('#tf').children].forEach(c=>c.classList.toggle('on',c===b));S.off=0;rebuild();if(S.mode==='sim')simHist();else loadKl()};
 $('#grp').onchange=e=>{S.gi=+e.target.value;rebuild()};
 $('#imb').onchange=e=>{S.R=+e.target.value;S.dirty=1};
 $('#snd').onclick=e=>{S.snd=!S.snd;e.target.classList.toggle('on',!!S.snd)};
 $('#th').onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dk?'light':'dark';S.cd=1;S.dirty=1};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{S.cd=1;S.dirty=1});
 ['fp','cv'].forEach(id=>{const c=$('#'+id);
- c.onmousemove=e=>{const r=c.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=id==='fp'?e.clientY-r.top:-1;S.dirty=1};
+ c.onmousedown=e=>{S.dg={x:e.clientX,y:e.clientY,z:zone(c,id,e)}};
+ c.onwheel=e=>{e.preventDefault();if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){S.off=Math.max(0,Math.min(S.bars.length-1,S.off-Math.sign(e.deltaX)*3));S.dirty=1;return}const f=e.deltaY<0?1.12:.89;if(zone(c,id,e)==='p'||e.shiftKey)pz(f);else tz(f)};
+ c.ondblclick=()=>{S.off=0;S.px=0;BW=96;S.auto=true;ab();S.dirty=1};
+ c.onmousemove=e=>{const r=c.getBoundingClientRect();if(S.dg){const g=S.dg,dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(g.z==='p'){if(dy){pz(1-dy*.008);g.y=e.clientY}}
+  else if(g.z==='t'){if(dx){tz(1+dx*.008);g.x=e.clientX}}
+  else{if(dx){panx(dx);g.x=e.clientX}
+   if(id==='fp'&&(g.v||Math.abs(dy)>=4)){g.v=1;mf();S.ctr+=dy/S.rhv;g.y=e.clientY;S.dirty=1}}}S.mx=S.xh?e.clientX-r.left:-1;S.my=S.xh&&id==='fp'?e.clientY-r.top:-1;S.dirty=1};
  c.onmouseleave=()=>{S.mx=-1;S.my=-1;S.dirty=1}});
-new ResizeObserver(()=>{S.dirty=1}).observe(document.body);
+{const ro=new ResizeObserver(()=>{S.dirty=1});ro.observe(document.body);document.querySelectorAll('.cw').forEach(c=>ro.observe(c))}
+addEventListener('mouseup',()=>{S.dg=null});
+const QT=[[60,'M1'],[300,'M5'],[900,'M15'],[1800,'M30']],closeM=()=>document.querySelectorAll('.menu.open').forEach(m=>m.classList.remove('open'));
+function tbTf(){const b=(t,c)=>'<button type="button" data-v="'+t[0]+'"'+(S.tf===t[0]?' class="on"':'')+'>'+t[1]+'</button>';$('#tfq').innerHTML=QT.map(b).join('');$('#tfmenu').innerHTML=TFS.map(b).join('')}
+function setTf(v){const b=document.querySelector('#tf [data-v="'+v+'"]');if(b)b.click();tbTf()}
+$('#tfq').onclick=$('#tfmenu').onclick=e=>{const b=e.target.closest('button');if(b){setTf(+b.dataset.v);closeM()}};
+[['#tfm','#tfmenu'],['#indb','#indm']].forEach(([a,m])=>{$(a).onclick=e=>{e.stopPropagation();const o=$(m).classList.contains('open');closeM();$(m).classList.toggle('open',!o)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeM()});
+$('#indm').onchange=e=>{const k=e.target.dataset.i;if(k){S.ind[k]=e.target.checked?1:0;S.dirty=1}};
+$('#ctype').onclick=e=>{S.cm=!S.cm;e.currentTarget.classList.toggle('on',!!S.cm);S.dirty=1};
+$('#bgrid').onclick=e=>{S.grid=!S.grid;e.currentTarget.classList.toggle('on',!!S.grid);S.dirty=1};
+$('#bxh').onclick=e=>{S.xh=!S.xh;if(!S.xh){S.mx=-1;S.my=-1}e.currentTarget.classList.toggle('on',!!S.xh);S.dirty=1};
+$('#bside').onclick=e=>{const ns=document.querySelector('main').classList.toggle('ns');e.currentTarget.classList.toggle('on',!ns);S.dirty=1};
+$('#bnow').onclick=()=>{S.off=0;S.px=0;S.dirty=1};
+$('#brst').onclick=()=>{S.off=0;S.px=0;BW=96;S.auto=true;ab();S.dirty=1};
+$('#blink').onclick=()=>{try{navigator.clipboard.writeText(location.href).then(()=>toast('Nuoroda nukopijuota','up'),()=>toast('Nepavyko nukopijuoti','dn'))}catch(e){toast('Nepavyko nukopijuoti','dn')}};
+$('#bshot').onclick=()=>{try{const s=$('#fp'),t=document.createElement('canvas');t.width=s.width;t.height=s.height;const g=t.getContext('2d');g.fillStyle=C.bg;g.fillRect(0,0,t.width,t.height);g.drawImage(s,0,0);const a=document.createElement('a');a.href=t.toDataURL('image/png');a.download='flowdesk-'+S.sym+'.png';a.click();toast('Nuotrauka išsaugota','up')}catch(e){toast('Nepavyko išsaugoti nuotraukos','dn')}};
+$('#bfs').onclick=()=>{try{const p=document.querySelector('.fp');document.fullscreenElement?document.exitFullscreen():p.requestFullscreen&&p.requestFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{S.dirty=1});
+tbTf();
+function panx(d){S.px+=d;while(S.px>BW/2){S.px-=BW;S.off++}while(S.px<-BW/2){S.px+=BW;S.off--}S.off=Math.max(0,Math.min(S.bars.length-1,S.off));if(S.off===0&&S.px>0)S.px=0;S.dirty=1}
+function zone(c,id,e){const r=c.getBoundingClientRect();if(id!=='fp')return 'c';return e.clientX-r.left>=r.width-AX?'p':e.clientY-r.top>=r.height-FT?'t':'c'}
+function mf(){if(S.auto){S.auto=false;S.ctr=S.cur[0];S.rhv=Math.max(5,Math.min(60,S.cur[1]));ab()}}
+function pz(f){mf();S.rhv=Math.max(5,Math.min(60,S.rhv*f));S.dirty=1}
+function tz(f){BW=Math.max(14,Math.min(160,BW*f));S.dirty=1}
+function ab(){const b=$('#auto');if(b)b.classList.toggle('on',S.auto)}
+$('#tools').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+ if(a==='tz-')tz(.85);else if(a==='tz+')tz(1.18);else if(a==='pz-')pz(.85);else if(a==='pz+')pz(1.18);
+ else if(a==='auto'){S.auto=true;ab();S.dirty=1}else if(a==='now'){S.off=0;S.px=0;S.dirty=1}};
+addEventListener('keydown',e=>{if(/SELECT|INPUT/.test(e.target.tagName))return;const k=e.key,P=()=>{e.preventDefault();S.dirty=1};
+ if(k==='ArrowLeft'){P();S.off=Math.min(S.bars.length-1,S.off+3)}else if(k==='ArrowRight'){P();S.off=Math.max(0,S.off-3)}
+ else if(k==='ArrowUp'){P();mf();S.ctr+=3}else if(k==='ArrowDown'){P();mf();S.ctr-=3}
+ else if(k==='+'||k==='='){tz(1.15)}else if(k==='-'){tz(.87)}else if(k==='Home'){P();S.off=0;S.px=0}});
 fillGrp();start();requestAnimationFrame(loop);
 if(document.fonts)Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 11px "IBM Plex Mono"'))).then(()=>{S.dirty=1}).catch(()=>{});
 })();
