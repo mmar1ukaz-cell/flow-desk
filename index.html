@@ -139,6 +139,15 @@ header::after,.ph::before{display:none}
 main.ns{grid-template-columns:minmax(0,1fr) 124px;grid-template-areas:"fp vp" "hm vp" "cv vp"}
 main.ns .side{display:none}
 @media (max-width:900px){.tb{overflow-x:auto}}
+main{grid-template-columns:minmax(0,1fr) 112px 280px;grid-template-rows:minmax(0,1fr) 150px;grid-template-areas:"fp vp side" "bt vp side";gap:4px;padding:4px}
+main.ns{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"fp vp" "bt vp"}
+.cv,.hm{grid-area:bt}
+.hm{display:none}
+main.hmv .hm{display:flex}
+main.hmv .cv{display:none}
+.lgd{display:none!important}
+header{padding:6px 14px}
+.livebtn{position:absolute;right:86px;bottom:60px;height:28px;padding:0 14px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #fp:active,#cv:active{cursor:grabbing}
 .tools{display:flex;gap:4px;margin-left:12px}
 .tools button{height:20px;padding:0 7px;font-size:11px;border-radius:3px}
@@ -177,6 +186,7 @@ main.ns .side{display:none}
  <div class="dd"><button type="button" id="indb"><svg viewBox="0 0 16 16"><path d="M2 13V3M2 13h12M4 10l3-3 2 2 4-5"/></svg>Indicators</button>
   <div class="menu" id="indm"><label><input type="checkbox" data-i="poc" checked>POC (Point of Control)</label><label><input type="checkbox" data-i="va" checked>Value Area 70%</label><label><input type="checkbox" data-i="imb" checked>Imbalance ir stacked</label></div></div>
  <button type="button" id="bgrid" class="on" title="Tinklelis"><svg viewBox="0 0 16 16"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button>
+ <button type="button" id="bhm" title="Heatmap / CVD apačioje"><svg viewBox="0 0 16 16"><path d="M2 3h4v4H2zM8 3h6v4H8zM2 9h6v4H2zM10 9h4v4h-4z"/></svg></button>
  <button type="button" id="bside" class="on" title="Šonė juosta"><svg viewBox="0 0 16 16"><path d="M2 3h12v10H2zM10 3v10"/></svg></button>
  <span class="sp1"></span>
  <div class="tools" id="tools"><button type="button" data-a="tz-" title="Laiko skalė −">T−</button><button type="button" data-a="tz+" title="Laiko skalė +">T+</button><button type="button" data-a="pz-" title="Kainų skalė −">P−</button><button type="button" data-a="pz+" title="Kainų skalė +">P+</button><button type="button" id="auto" class="on" data-a="auto" title="Auto Scale">Auto</button></div>
@@ -188,7 +198,7 @@ main.ns .side{display:none}
  <button type="button" id="bfs" title="Per visaą ekraną"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
  <button type="button" id="brst" title="Atstatyti vaizdą"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 105-5H5M5 1L3 3l2 2"/></svg></button>
 </div><div class="ph lgd">Footprint <span><em class="lg" style="--c:var(--poc)">POC</em><em class="lg" style="--c:var(--acc)">Value area 70%</em><em class="lg" style="--c:var(--up)">Pirkėjų imbalance</em><em class="lg" style="--c:var(--dn)">Pardavėjų imbalance</em></span>
- <div class="tools" id="tools"><button type="button" data-a="tz-" title="Laiko skalė −">T−</button><button type="button" data-a="tz+" title="Laiko skalė +">T+</button><button type="button" data-a="pz-" title="Kainų skalė −">P−</button><button type="button" data-a="pz+" title="Kainų skalė +">P+</button><button type="button" id="auto" class="on" data-a="auto" title="Auto Scale">Auto</button><button type="button" data-a="now" title="Grįžti į dabartį">Dabar</button></div></div><div class="cw"><canvas id="fp"></canvas></div></section>
+ <div class="tools" id="tools"><button type="button" data-a="tz-" title="Laiko skalė −">T−</button><button type="button" data-a="tz+" title="Laiko skalė +">T+</button><button type="button" data-a="pz-" title="Kainų skalė −">P−</button><button type="button" data-a="pz+" title="Kainų skalė +">P+</button><button type="button" id="auto" class="on" data-a="auto" title="Auto Scale">Auto</button><button type="button" data-a="now" title="Grįžti į dabartį">Dabar</button></div></div><div class="cw"><canvas id="fp"></canvas><button type="button" id="livebtn" class="livebtn" hidden>▶ Live</button></div></section>
  <section class="p hm"><div class="ph">Liquidity heatmap <span>Binance knyga, burbulai = sandoriai</span></div><div class="cw"><canvas id="hm"></canvas></div></section>
  <section class="p cv"><div class="ph">CVD ir delta <span>sinchronizuota su footprint</span></div><div class="cw"><canvas id="cv"></canvas></div></section>
  <section class="p vp"><div class="ph">Volume Profile</div><div class="cw"><canvas id="vp"></canvas></div></section>
@@ -205,7 +215,7 @@ main.ns .side{display:none}
 const $=s=>document.querySelector(s);
 const SY={BTCUSDT:{g:[1,5,10,25],gi:1,base:97000},ETHUSDT:{g:[0.1,0.5,1,2],gi:1,base:3600},SOLUSDT:{g:[0.01,0.05,0.1,0.25],gi:1,base:210}};
 const S={sym:'BTCUSDT',mkt:'fut',src:'live',tf:60,gi:1,R:3,trades:[],bars:[],tape:[],book:{b:[],a:[]},last:0,pl:0,conn:0,mode:'',msgs:0,rate:0,lat:-1,lastMsg:0,mx:-1,my:-1,dirty:1,cd:1,snd:0,quiet:0,fails:0,liqL:0,liqS:0,hm:[],off:0,dg:null,kb:[],kbtf:0,vs:0,ld:0,auto:true,ctr:0,rhv:13,cur:[0,13],px:0,ind:{poc:1,va:1,imb:1},cm:0,grid:1,xh:1};
-let BW=96;const AX=62,FT=48,TP=8,MONO='"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+let BW=96;const AX=72,FT=48,TP=8,MONO='"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
 const tick=()=>SY[S.sym].g[S.gi];
 const dec=()=>{const t=String(tick());return t.includes('.')?t.split('.')[1].length:0};
 const ix=p=>Math.round(p/tick());
@@ -258,7 +268,7 @@ function rebuild(){S.bars=[];S.quiet=1;S.trades.forEach(bin);S.quiet=0;
  S.dirty=1}
 function ingest(t){
  S.trades.push(t);if(S.trades.length>300000)S.trades.splice(0,50000);
- bin(t);S.last=t[1];S.msgs++;
+ bin(t);S.last=t[1];S.skew=t[0]-Date.now();S.msgs++;
  S.tape.unshift(t);if(S.tape.length>60)S.tape.pop();
  const n=t[1]*t[2];
  if(n>=1e6)toast('Didelis sandoris: '+(t[3]>0?'pirkimas':'pardavimas')+' $'+(n/1e6).toFixed(2)+'M @ '+t[1].toFixed(pd()),t[3]>0?'up':'dn');
@@ -308,12 +318,12 @@ async function hist(id,fut){
 const KI={60:'1m',180:'3m',300:'5m',900:'15m',1800:'30m',3600:'1h'};
 async function loadKl(){
  const id=S.conn,tf=S.tf,iv=KI[tf];S.kb=[];S.kbtf=tf;
- if(!iv||S.mode!=='live')return rebuild();
+ if(!iv||S.mode!=='live'){S.hmsg=S.mode==='live'?'Istorija: tik sandoriai (iki 30 s nėra žvakių istorijos)':'';return rebuild()}S.hmsg='Istorija: kraunama…';
  const fut=S.mkt==='fut',base=fut?'https://fapi.binance.com/fapi/v1':'https://api.binance.com/api/v3',lim=fut?1500:1000;
  let end=Date.now(),out=[];
- try{for(let p=0;p<3&&out.length<2400;p++){const r=await fetch(base+'/klines?symbol='+S.sym+'&interval='+iv+'&limit='+lim+'&endTime='+end);if(!r.ok||S.conn!==id||S.tf!==tf)return;const j=await r.json();if(!j.length)break;out=j.concat(out);end=j[0][0]-1}}catch(e){}
+ try{for(let p=0;p<3&&out.length<2400;p++){const r=await fetch(base+'/klines?symbol='+S.sym+'&interval='+iv+'&limit='+lim+'&endTime='+end);if(!r.ok){S.hmsg='Istorija: Binance REST klaida '+r.status;return}if(S.conn!==id||S.tf!==tf)return;const j=await r.json();if(!j.length)break;out=j.concat(out);end=j[0][0]-1}}catch(e){S.hmsg='Istorija: nepavyko prisijungti prie Binance REST ('+(e&&e.message||'klaida')+')'}
  if(S.conn!==id||S.tf!==tf)return;
- S.kb=out.map(r=>{const a=+r[9];return{k:Math.floor(r[0]/(tf*1000)),o:+r[1],h:+r[2],l:+r[3],c:+r[4],bid:+r[5]-a,ask:a}});rebuild();
+ S.kb=out.map(r=>{const a=+r[9];return{k:Math.floor(r[0]/(tf*1000)),o:+r[1],h:+r[2],l:+r[3],c:+r[4],bid:+r[5]-a,ask:a}});if(S.kb.length)S.hmsg='Istorija: '+S.kb.length+' barų';else if(S.hmsg==='Istorija: kraunama…')S.hmsg='Istorija: nėra duomenų';rebuild();
 }
 async function more(){
  if(S.ld||!S.kb.length||S.kbtf!==S.tf||S.kb.length>20000)return;
@@ -327,7 +337,7 @@ async function more(){
 function simHist(){
  const t0=SY[S.sym].g[0],tf=S.tf,k0=Math.floor(Date.now()/(tf*1000)),sc=t0*6*Math.sqrt(tf/15);let p=S.last,out=[];
  for(let i=1;i<=2000;i++){const c=p,o=c-(Math.random()-.5)*sc*2,h=Math.max(o,c)+Math.random()*sc,l=Math.min(o,c)-Math.random()*sc,v=5+Math.random()*40,a=v*(.3+Math.random()*.4);out.unshift({k:k0-i,o,h,l,c,bid:v-a,ask:a});p=o}
- S.kb=out;S.kbtf=tf;rebuild();
+ S.kb=out;S.kbtf=tf;S.hmsg='Istorija: '+out.length+' barų (simuliacija)';rebuild();
 }
 function sim(why){
  stop();
@@ -364,8 +374,8 @@ function drawFP(){
  if(!v.length){x.fillStyle=C.mut;x.font='13px system-ui';x.textAlign='center';x.fillText('Laukiama sandorių…',W/2,H/2);return}
  let hi=-1e15,lo=1e15,mx=1e-9;
  for(const b of v){if(b.h>hi)hi=b.h;if(b.l<lo)lo=b.l;for(const c of b.cells.values())mx=Math.max(mx,c[0]+c[1])}
- const ah=H-FT-TP,rows=hi-lo+3,rh=S.auto?Math.max(13,Math.min(22,ah/rows)):S.rhv,li=ix(S.off?v[v.length-1].c:(S.last||v[v.length-1].c));
- const tfl=!S.auto?S.ctr+ah/rh/2:(rows*rh<=ah?hi+1:li+Math.floor(ah/rh/2)),top=Math.ceil(tfl),Y=i=>TP+(tfl-i)*rh,nr=Math.floor(ah/rh)+1;S.cur=[tfl-ah/rh/2,rh];
+ const ah=H-FT-TP,rows=hi-lo+3,rh=S.auto?Math.max(14,Math.min(30,ah/rows)):S.rhv,li=ix(S.off?v[v.length-1].c:(S.last||v[v.length-1].c));
+ const tfl=!S.auto?S.ctr+ah/rh/2:(rows*rh<=ah?hi+1:li+Math.floor(ah/rh/2)),top=Math.ceil(tfl),Y=i=>TP+(tfl-i)*rh,nr=Math.floor(ah/rh)+1,fs=Math.max(10,Math.min(12,Math.round(rh*.5)));S.cur=[tfl-ah/rh/2,rh];
  x.save();x.beginPath();x.rect(0,0,W-AX,H-FT);x.clip();
  x.fillStyle=C.line;x.globalAlpha=.3;
  if(S.grid)for(let k=0;k<=nr;k++)x.fillRect(0,Y(top-k)+rh-.5,W-AX,1);
@@ -383,8 +393,8 @@ function drawFP(){
    if(t>0){x.globalAlpha=Math.min(.42,.04+.36*t/mx);x.fillStyle=c[1]>=c[0]?C.up:C.dn;x.fillRect(cx0,y+.5,cw,rh-1);x.globalAlpha=1}
    if(m.A.has(i)){x.globalAlpha=.4;x.fillStyle=C.up;x.fillRect(mid,y+.5,cw/2,rh-1);x.globalAlpha=1}
    if(m.B.has(i)){x.globalAlpha=.4;x.fillStyle=C.dn;x.fillRect(cx0,y+.5,cw/2,rh-1);x.globalAlpha=1}
-   if(c[0]>0&&BW>=70&&rh>=11){x.font=(m.B.has(i)?'700 ':'400 ')+'11px '+MONO;x.fillStyle=C.tx;x.textAlign='right';x.fillText(fq(c[0]),mid-4,y+rh/2+4)}
-   if(c[1]>0&&BW>=70&&rh>=11){x.font=(m.A.has(i)?'700 ':'400 ')+'11px '+MONO;x.fillStyle=C.tx;x.textAlign='left';x.fillText(fq(c[1]),mid+4,y+rh/2+4)}
+   if(c[0]>0&&BW>=70&&rh>=11){x.font=(m.B.has(i)?'700 ':'400 ')+fs+'px '+MONO;x.fillStyle=C.tx;x.textAlign='right';x.fillText(fq(c[0]),mid-4,y+rh/2+4)}
+   if(c[1]>0&&BW>=70&&rh>=11){x.font=(m.A.has(i)?'700 ':'400 ')+fs+'px '+MONO;x.fillStyle=C.tx;x.textAlign='left';x.fillText(fq(c[1]),mid+4,y+rh/2+4)}
    if(i===p.poc&&S.ind.poc){x.strokeStyle=C.poc;x.lineWidth=1.3;x.strokeRect(cx0+.5,y+.5,cw-1,rh-1)}
   }
   if(S.ind.va){x.fillStyle=C.acc;x.fillRect(bx+9,Y(p.hi),2,(p.hi-p.lo+1)*rh)}
@@ -467,10 +477,10 @@ function hdr(){
  $('#dl').textContent=b?sg(b.ask-b.bid):'–';
  let c=0;for(const x of S.bars)c+=x.ask-x.bid;$('#cvd').textContent=S.bars.length?sg(c):'–';
  $('#rt').textContent=S.rate;$('#lt').textContent=S.lat<0?'–':S.lat+' ms';
- $('#sy2').textContent='#'+S.sym;$('#lots').textContent='Grupė '+tick();$('#mk').textContent=S.mkt==='fut'?'FUT':'SPOT';
+ $('#sy2').textContent='#'+S.sym;$('#lots').textContent='Grupė '+tick();$('#mk').textContent=S.mkt==='fut'?'FUT':'SPOT';$('#livebtn').hidden=S.off===0;
  const fm=n=>n>=1e6?(n/1e6).toFixed(2)+'M':(n/1e3).toFixed(0)+'k';
  $('#lq').textContent=S.mkt==='fut'&&S.mode==='live'?'$'+fm(S.liqL)+' / $'+fm(S.liqS):'–';
- $('#sb1').innerHTML='<span>'+S.sym+'</span><span>'+(S.mkt==='fut'?'USDT-M Futures':'Spot')+'</span><span>TF '+(TFS.find(t=>t[0]===S.tf)||[0,'?'])[1]+'</span><span>Grupė '+tick()+'</span><span>Imbalance '+S.R+':1</span>';
+ $('#sb1').innerHTML='<span>'+S.sym+'</span><span>'+(S.mkt==='fut'?'USDT-M Futures':'Spot')+'</span><span>TF '+(TFS.find(t=>t[0]===S.tf)||[0,'?'])[1]+'</span><span>Grupė '+tick()+'</span><span>Imbalance '+S.R+':1</span><span>'+(S.hmsg||'')+'</span>';
  $('#sb2').textContent=S.trades.length.toLocaleString('lt-LT')+' sandorių atmintyje   '+new Date().toTimeString().slice(0,8);
 }
 function snap(){const b=S.book;if(!b.a.length||!S.last)return;S.hm.push({t:Date.now(),p:S.last,b:b.b,a:b.a});if(S.hm.length>600)S.hm.shift()}
@@ -551,7 +561,15 @@ $('#brst').onclick=()=>{S.off=0;S.px=0;BW=96;S.auto=true;ab();S.dirty=1};
 $('#blink').onclick=()=>{try{navigator.clipboard.writeText(location.href).then(()=>toast('Nuoroda nukopijuota','up'),()=>toast('Nepavyko nukopijuoti','dn'))}catch(e){toast('Nepavyko nukopijuoti','dn')}};
 $('#bshot').onclick=()=>{try{const s=$('#fp'),t=document.createElement('canvas');t.width=s.width;t.height=s.height;const g=t.getContext('2d');g.fillStyle=C.bg;g.fillRect(0,0,t.width,t.height);g.drawImage(s,0,0);const a=document.createElement('a');a.href=t.toDataURL('image/png');a.download='flowdesk-'+S.sym+'.png';a.click();toast('Nuotrauka išsaugota','up')}catch(e){toast('Nepavyko išsaugoti nuotraukos','dn')}};
 $('#bfs').onclick=()=>{try{const p=document.querySelector('.fp');document.fullscreenElement?document.exitFullscreen():p.requestFullscreen&&p.requestFullscreen()}catch(e){}};
-document.addEventListener('fullscreenchange',()=>{S.dirty=1});
+document.addEventListener('fullscreenchange',()=>{S.dirty=1});S.act=Date.now();['pointerdown','wheel','keydown'].forEach(t=>addEventListener(t,()=>{S.act=Date.now()},{passive:true}));
+function roll(){const b=S.bars[S.bars.length-1];if(!b||!S.last)return;
+ if(S.off>0&&Date.now()-S.act>60000){S.off=0;S.px=0;S.dirty=1}
+ const k=Math.floor((Date.now()+(S.skew||0))/(S.tf*1000));
+ if(k>b.k){checkStack(b);const i=ix(S.last);S.bars.push({k,o:i,h:i,l:i,c:i,cells:new Map(),bid:0,ask:0});if(S.off>0)S.off++;if(S.bars.length>6000)S.bars.shift();S.dirty=1}}
+setInterval(roll,500);
+document.addEventListener('visibilitychange',()=>{S.dirty=1;roll()});
+$('#livebtn').onclick=()=>{S.off=0;S.px=0;S.dirty=1};
+$('#bhm').onclick=e=>{const o=document.querySelector('main').classList.toggle('hmv');e.currentTarget.classList.toggle('on',o);S.dirty=1};
 tbTf();
 function panx(d){S.px+=d;while(S.px>BW/2){S.px-=BW;S.off++}while(S.px<-BW/2){S.px+=BW;S.off--}S.off=Math.max(0,Math.min(S.bars.length-1,S.off));if(S.off===0&&S.px>0)S.px=0;S.dirty=1}
 function zone(c,id,e){const r=c.getBoundingClientRect();if(id!=='fp')return 'c';return e.clientX-r.left>=r.width-AX?'p':e.clientY-r.top>=r.height-FT?'t':'c'}
