@@ -277,29 +277,30 @@ function ingest(t){
 
 /* ---------- feeds ---------- */
 function status(m,txt,note){S.mode=m;const e=$('#st');e.className='pill '+m;e.textContent=txt;$('#note').hidden=!note;$('#note').textContent=note||''}
-function stop(){S.conn++;clearInterval(S.simT);try{if(S.ws){S.ws.onclose=null;S.ws.close()}}catch(e){}S.ws=null}
+function stop(){S.conn++;clearInterval(S.simT);try{if(S.ws){S.ws.onclose=null;S.ws.close()}}catch(e){}S.ws=null;try{if(S.ws2){S.ws2.onclose=null;S.ws2.close()}}catch(e){}S.ws2=null}
 function reset(){S.trades=[];S.bars=[];S.tape=[];S.hm=[];S.kb=[];S.off=0;S.auto=true;ab();S.liqL=0;S.liqS=0;S.book={b:[],a:[]};S.last=0;S.dirty=1}
 function start(){stop();S.fails=0;if(S.src==='sim')sim('');else live()}
 function live(){
  const id=S.conn,s=S.sym.toLowerCase(),fut=S.mkt==='fut';
- const host=fut?'wss://fstream.binance.com':'wss://stream.binance.com:9443';
+ const host=fut?'wss://fstream.binance.com/market':'wss://stream.binance.com:9443';
  status('wait','Jungiamasi…');
  let ws,got=0;
- try{ws=new WebSocket(host+'/stream?streams='+s+'@aggTrade/'+s+'@depth20@100ms'+(fut?'/'+s+'@forceOrder':''))}catch(e){return sim('fb')}
- S.ws=ws;
+ try{ws=new WebSocket(host+'/stream?streams='+s+'@aggTrade'+(fut?'/'+s+'@forceOrder':'/'+s+'@depth20@100ms'))}catch(e){return sim('fb')}
+ S.ws=ws;S.ws2=null;
+ if(fut){try{const w2=new WebSocket('wss://fstream.binance.com/public/stream?streams='+s+'@depth20@100ms');S.ws2=w2;w2.onmessage=e=>{if(S.conn===id&&ws.onmessage)ws.onmessage(e)};w2.onerror=()=>{};w2.onclose=()=>{try{ws.close()}catch(x){}}}catch(e){}}
  const to=setTimeout(()=>{if(!got&&S.conn===id)sim('fb')},5000);
  ws.onmessage=e=>{
   if(S.conn!==id)return;
   let m;try{m=JSON.parse(e.data)}catch(x){return}
   const d=m.data;if(!d)return;
   S.lastMsg=Date.now();
-  if(!got){got=1;clearTimeout(to);S.fails=0;status('live','Binance '+(fut?'Futures':'Spot'));hist(id,fut);loadKl()}
-  if(d.e==='aggTrade'){S.lat=Math.max(0,Date.now()-d.E);ingest([d.T,+d.p,+d.q,d.m?-1:1])}
+  if(!got){got=1;clearTimeout(to);S.lastTr=Date.now();S.fails=0;status('live','Binance '+(fut?'Futures':'Spot'));hist(id,fut);loadKl()}
+  if(d.e==='aggTrade'){S.lat=Math.max(0,Date.now()-d.E);S.lastTr=Date.now();ingest([d.T,+d.p,+d.q,d.m?-1:1])}
   else if(d.e==='forceOrder'){const o=d.o,n=+o.q*(+o.ap>0?+o.ap:+o.p);if(o.S==='SELL')S.liqL+=n;else S.liqS+=n;if(n>=250000)toast('Likvidacija: '+(o.S==='SELL'?'long':'short')+' $'+(n/1e3).toFixed(0)+'k',o.S==='SELL'?'dn':'up')}else{const b=d.b||d.bids,a=d.a||d.asks;if(b&&a)S.book={b:b.map(x=>[+x[0],+x[1]]),a:a.map(x=>[+x[0],+x[1]])}}
  };
  ws.onerror=()=>{};
  ws.onclose=()=>{
-  clearTimeout(to);if(S.conn!==id)return;
+  clearTimeout(to);try{if(S.ws2){S.ws2.onclose=null;S.ws2.close()}}catch(x){}if(S.conn!==id)return;
   if(!got||++S.fails>3)return sim('fb');
   status('wait','Atkuriamas ryšys…');
   setTimeout(()=>{if(S.conn===id)live()},Math.min(8000,500*2**S.fails));
@@ -360,7 +361,7 @@ function sim(why){
  },60);
 }
 setInterval(()=>{S.rate=S.msgs;S.msgs=0},1000);
-setInterval(()=>{if(S.mode==='live'&&Date.now()-S.lastMsg>10000&&S.ws)try{S.ws.close()}catch(e){}},2000);
+setInterval(()=>{if(S.mode==='live'&&S.ws&&(Date.now()-S.lastMsg>10000||Date.now()-S.lastTr>25000))try{S.ws.close()}catch(e){}},2000);
 
 /* ---------- rendering ---------- */
 let C;
