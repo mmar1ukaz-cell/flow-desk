@@ -204,10 +204,40 @@ main .side .p{animation-delay:calc(var(--d0,1.4s) + .4s)}
 .sw input:checked+span::after{transform:translateX(16px)}
 .sw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
 @media (max-width:700px){.stg-box{grid-template-columns:1fr}.stg aside{display:none}}
+:root[data-theme="dark"]{--bg:#07080c;--panel:#0b0d12;--line:#171b24;--tx:#dfe3ec;--mut:#7c8494;--up:#22c08b;--dn:#e5535f;--acc:#7c5cff;--poc:#f2c14e}
+header{min-height:54px;padding:0 16px;gap:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-size:17px;gap:10px}
+.brand i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#9a7dff,#5b3df5);display:grid;place-items:center;box-shadow:none}
+.brand i::after{content:"F";font:800 14px "IBM Plex Sans",system-ui,sans-serif;color:#fff}
+.tabs{display:flex;gap:2px;margin-left:12px}
+.tabs button{height:32px;padding:0 14px;border:0;border-radius:6px;background:transparent;color:var(--mut);font-weight:500}
+.tabs button:hover{color:var(--tx)}
+.tabs button.on{background:color-mix(in srgb,var(--acc) 28%,transparent);color:var(--tx)}
+.sy{display:none}
+#px{font-size:18px}
+.kp label{padding:0 12px}
+.tb .grip,.tb .sy2,.tb #lots,.tb #mk{display:none}
+.tb{background:var(--bg)}
+main{grid-template-columns:44px minmax(0,1fr) 260px;grid-template-rows:minmax(0,1fr) auto auto auto auto;grid-template-areas:"lt fp side" "lt pv side" "lt pd side" "lt cv side" "lt hm side";gap:0;padding:0}
+main.ns{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"lt fp" "lt pv" "lt pd" "lt cv" "lt hm"}
+.lt{grid-area:lt}.fp{grid-area:fp}.pnv{grid-area:pv}.pnd{grid-area:pd}.cv{grid-area:cv}.hm{grid-area:hm}
+.vp{display:none}
+main .hm{display:flex}
+main.nopd .pnd,main.nocv .cv{display:none}
+.pn,.cv{height:70px}.hm{height:86px}
+.cv .ph,.hm .ph{display:none}
+.lt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-right:1px solid var(--line);background:var(--bg)}
+.lt button{width:34px;height:34px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--mut);border-radius:6px}
+.lt button:hover{background:color-mix(in srgb,var(--mut) 16%,transparent);color:var(--tx)}
+.lt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+main .p{border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bg);box-shadow:none}
+main .fp{border-top:0}
+main .side{border-left:1px solid var(--line)}
+@media (max-width:900px){.lt,.tabs{display:none}main{display:flex;flex-direction:column}.fp{height:62vh}.pn,.cv{height:90px}.hm{height:110px}.side{height:520px}}
 </style>
 </head>
 <body>
-<div id="intro" class="intro" aria-hidden="true"><div class="in-c"><svg id="in-svg" class="in-chart" viewBox="0 0 240 90"></svg><div class="in-t">Flowdesk</div><div class="in-s">ORDER FLOW TERMINAL</div><div class="in-bar"><i></i></div></div></div>
+<div id="intro" class="intro" aria-hidden="true"><div class="in-c"><svg id="in-svg" class="in-chart" viewBox="0 0 240 90"></svg><div class="in-t">FlowDeck</div><div class="in-s">ORDER FLOW TERMINAL</div><div class="in-bar"><i></i></div></div></div>
 <script>
 (function(){try{var s=localStorage,t=s.getItem('fd_theme'),r=document.documentElement;if(t)r.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;
 if(s.getItem('fd_intro')==='0'||matchMedia('(prefers-reduced-motion: reduce)').matches){r.style.setProperty('--d0','0s');var e=document.getElementById('intro');if(e)e.remove();return}}catch(x){}
@@ -217,7 +247,8 @@ var sv=document.getElementById('in-svg'),it=document.getElementById('intro');if(
 </script>
 <div class="app">
 <header>
- <div class="brand"><i></i>Flowdesk <small>Order Flow</small></div>
+ <div class="brand"><i></i>FlowDeck</div>
+ <div class="tabs" id="tabs"><button type="button" data-k="fp" class="on">Footprint</button><button type="button" data-k="vp" class="on">Volume Profile</button><button type="button" data-k="dl" class="on">Delta</button><button type="button" data-k="cv" class="on">CVD</button><button type="button" data-k="ob" class="on">Order Book</button></div>
  <div class="pxw"><span class="sy" id="sn">BTCUSDT</span><b id="px">–</b><span id="st" class="pill wait">Jungiamasi…</span></div>
  <div class="kp">
   <label>Žvakės delta<b id="dl">–</b></label>
@@ -227,7 +258,7 @@ var sv=document.getElementById('in-svg'),it=document.getElementById('intro');if(
   <label>Latency<b id="lt">–</b></label>
  </div>
  <div class="ctl">
-  <select id="sym" aria-label="Simbolis"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option></select>
+  <select id="sym" aria-label="Simbolis"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option><option>XAUUSDT</option></select>
   <select id="mkt" aria-label="Rinka"><option value="fut">USDT-M Futures</option><option value="spot">Spot</option></select>
   <select id="src" aria-label="Šaltinis"><option value="live">Binance live</option><option value="sim">Simuliatorius</option></select>
   <div id="tf" class="seg" role="group" aria-label="Laiko tarpas"></div>
@@ -239,13 +270,14 @@ var sv=document.getElementById('in-svg'),it=document.getElementById('intro');if(
 </header>
 <div id="note" class="note" hidden></div>
 <main>
+ <nav class="lt" id="lt" aria-label="Piešimo įrankiai"><button type="button" data-x="1" title="Kryžiukas"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></button><button type="button" title="Trend linija"><svg viewBox="0 0 16 16"><path d="M2 13L14 3M2 13h2M12 3h2"/></svg></button><button type="button" title="Horizontali linija"><svg viewBox="0 0 16 16"><path d="M2 8h12M2 5v6M14 5v6"/></svg></button><button type="button" title="Stlačiakampis"><svg viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></svg></button><button type="button" title="Fibonacci"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><button type="button" title="Teptukas"><svg viewBox="0 0 16 16"><path d="M3 13c4-1 1-6 5-6s1 5 5 6"/></svg></button><button type="button" title="Tekstas"><svg viewBox="0 0 16 16"><path d="M4 4h8M8 4v9"/></svg></button><button type="button" title="Matuoklis"><svg viewBox="0 0 16 16"><path d="M3 13L13 3M5 11l1 1M7 9l1 1M9 7l1 1"/></svg></button><button type="button" title="Magnetas"><svg viewBox="0 0 16 16"><path d="M4 3v5a4 4 0 008 0V3M4 6h3M9 6h3"/></svg></button><button type="button" title="Užrakinti"><svg viewBox="0 0 16 16"><path d="M4 7h8v6H4zM6 7V5a2 2 0 014 0v2"/></svg></button><button type="button" title="Ištrinti"><svg viewBox="0 0 16 16"><path d="M3 5h10M6 5V3h4v2M5 5l1 8h4l1-8"/></svg></button></nav>
  <section class="p fp"><div class="tb">
  <span class="grip"></span><b class="sy2" id="sy2">#BTCUSDT</b><span class="mu" id="lots">Grupė 5</span>
  <div class="tfs" id="tfq"></div>
  <div class="dd"><button type="button" class="ib" id="tfm" title="Daugiau intervalų"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button><div class="menu" id="tfmenu"></div></div>
  <button type="button" id="ctype" title="Footprint / Žvakės"><svg viewBox="0 0 16 16"><path d="M3 3v10M3 6h2M3 10H1M8 2v12M8 5h2M8 11H6M13 4v9M13 7h2M13 10h-2"/></svg></button>
  <div class="dd"><button type="button" id="indb"><svg viewBox="0 0 16 16"><path d="M2 13V3M2 13h12M4 10l3-3 2 2 4-5"/></svg>Indicators</button>
-  <div class="menu" id="indm"><label><input type="checkbox" data-i="poc" checked>POC (Point of Control)</label><label><input type="checkbox" data-i="va" checked>Value Area 70%</label><label><input type="checkbox" data-i="imb" checked>Imbalance ir stacked</label></div></div>
+  <div class="menu" id="indm"><label><input type="checkbox" data-i="poc" checked>POC (Point of Control)</label><label><input type="checkbox" data-i="va" checked>Value Area 70%</label><label><input type="checkbox" data-i="imb" checked>Imbalance ir stacked</label><label><input type="checkbox" data-i="hvn" checked>HVN lygiai su %</label><label><input type="checkbox" data-i="abs" checked>Absorption burbulai</label></div></div>
  <button type="button" id="bgrid" class="on" title="Tinklelis"><svg viewBox="0 0 16 16"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button>
  <button type="button" id="bhm" title="Heatmap / CVD apačioje"><svg viewBox="0 0 16 16"><path d="M2 3h4v4H2zM8 3h6v4H8zM2 9h6v4H2zM10 9h4v4h-4z"/></svg></button>
  <button type="button" id="bside" class="on" title="Šonė juosta"><svg viewBox="0 0 16 16"><path d="M2 3h12v10H2zM10 3v10"/></svg></button>
@@ -260,6 +292,8 @@ var sv=document.getElementById('in-svg'),it=document.getElementById('intro');if(
  <button type="button" id="brst" title="Atstatyti vaizdą"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 105-5H5M5 1L3 3l2 2"/></svg></button>
 </div><div class="ph lgd">Footprint <span><em class="lg" style="--c:var(--poc)">POC</em><em class="lg" style="--c:var(--acc)">Value area 70%</em><em class="lg" style="--c:var(--up)">Pirkėjų imbalance</em><em class="lg" style="--c:var(--dn)">Pardavėjų imbalance</em></span>
  <div class="tools" id="tools"><button type="button" data-a="tz-" title="Laiko skalė −">T−</button><button type="button" data-a="tz+" title="Laiko skalė +">T+</button><button type="button" data-a="pz-" title="Kainų skalė −">P−</button><button type="button" data-a="pz+" title="Kainų skalė +">P+</button><button type="button" id="auto" class="on" data-a="auto" title="Auto Scale">Auto</button><button type="button" data-a="now" title="Grįžti į dabartį">Dabar</button></div></div><div class="cw"><canvas id="fp"></canvas><button type="button" id="livebtn" class="livebtn" hidden>▶ Live</button></div></section>
+ <section class="p pn pnv"><div class="cw"><canvas id="pv"></canvas></div></section>
+ <section class="p pn pnd"><div class="cw"><canvas id="pd"></canvas></div></section>
  <section class="p hm"><div class="ph">Liquidity heatmap <span>Binance knyga, burbulai = sandoriai</span></div><div class="cw"><canvas id="hm"></canvas></div></section>
  <section class="p cv"><div class="ph">CVD ir delta <span>sinchronizuota su footprint</span></div><div class="cw"><canvas id="cv"></canvas></div></section>
  <section class="p vp"><div class="ph">Volume Profile</div><div class="cw"><canvas id="vp"></canvas></div></section>
@@ -282,8 +316,8 @@ var sv=document.getElementById('in-svg'),it=document.getElementById('intro');if(
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
-const SY={BTCUSDT:{fi:.1,g:[1,5,10,25],gi:1,base:97000},ETHUSDT:{fi:.01,g:[0.1,0.5,1,2],gi:1,base:3600},SOLUSDT:{fi:.01,g:[0.01,0.05,0.1,0.25],gi:1,base:210}};
-const S={sym:'BTCUSDT',mkt:'fut',src:'live',tf:60,gi:1,R:3,trades:[],bars:[],tape:[],book:{b:[],a:[]},last:0,pl:0,conn:0,mode:'',msgs:0,rate:0,lat:-1,lastMsg:0,mx:-1,my:-1,dirty:1,cd:1,snd:0,quiet:0,fails:0,liqL:0,liqS:0,hm:[],off:0,dg:null,kb:[],kbtf:0,vs:0,ld:0,auto:true,ctr:0,rhv:13,cur:[0,1],px:0,ad:true,at:0,rc:0,ppp:1,ind:{poc:1,va:1,imb:1},cm:0,grid:1,xh:1};
+const SY={BTCUSDT:{fi:.1,g:[1,5,10,25],gi:1,base:97000},ETHUSDT:{fi:.01,g:[0.1,0.5,1,2],gi:1,base:3600},XAUUSDT:{fi:.01,g:[0.5,1,2,5],gi:1,base:4300},SOLUSDT:{fi:.01,g:[0.01,0.05,0.1,0.25],gi:1,base:210}};
+const S={sym:'BTCUSDT',mkt:'fut',src:'live',tf:60,gi:1,R:3,trades:[],bars:[],tape:[],book:{b:[],a:[]},last:0,pl:0,conn:0,mode:'',msgs:0,rate:0,lat:-1,lastMsg:0,mx:-1,my:-1,dirty:1,cd:1,snd:0,quiet:0,fails:0,liqL:0,liqS:0,hm:[],off:0,dg:null,kb:[],kbtf:0,vs:0,ld:0,auto:true,ctr:0,rhv:13,cur:[0,1],px:0,ad:true,at:0,rc:0,ppp:1,vpo:1,ind:{poc:1,va:1,imb:1,hvn:1,abs:1},cm:0,grid:1,xh:1};
 let BW=96;const AX=72,FT=48,TP=8,MONO='"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
 const tick=()=>S.ad&&S.at?S.at:SY[S.sym].g[S.gi];
 const dec=()=>{const t=String(tick());return t.includes('.')?t.split('.')[1].length:0};
@@ -442,8 +476,8 @@ function drawFP(){
  const[x,W,H]=fit($('#fp'));x.clearRect(0,0,W,H);
  const{v,x0}=lay(W);
  if(!v.length){x.fillStyle=C.mut;x.font='13px system-ui';x.textAlign='center';x.fillText('Laukiama sandorių…',W/2,H/2);return}
- let hi=-1e15,lo=1e15,mx=1e-9;
- for(const b of v){if(b.h>hi)hi=b.h;if(b.l<lo)lo=b.l;for(const c of b.cells.values())mx=Math.max(mx,c[0]+c[1])}
+ let hi=-1e15,lo=1e15,mx=1e-9,av=0;
+ for(const b of v){if(b.h>hi)hi=b.h;if(b.l<lo)lo=b.l;for(const c of b.cells.values())mx=Math.max(mx,c[0]+c[1]);av+=b.ask+b.bid}
  if(S.ad&&S.rc<2){const F=SY[S.sym].fi,bt=tick(),a0=H-FT-TP,LD=[1,2,5,10,20,50,100,200,500,1000,2000].map(m=>+(m*F).toFixed(6));let want=0;
   if(S.auto){const r0=hi-lo+3,rhn=a0/r0;if(rhn<12||rhn>36){const rp=r0*bt;want=LD.find(t=>rp/t*20<=a0)||LD[LD.length-1]}}
   else{const rhn=S.ppp*bt;if(rhn<12||rhn>36)want=LD.find(t=>t*S.ppp>=16)||LD[LD.length-1]}
@@ -453,6 +487,12 @@ function drawFP(){
  x.save();x.beginPath();x.rect(0,0,W-AX,H-FT);x.clip();
  x.fillStyle=C.line;x.globalAlpha=.3;
  if(S.grid)for(let k=0;k<=nr;k++)x.fillRect(0,Y(top-k)+rh-.5,W-AX,1);
+ if(S.vpo||S.ind.hvn){const pm=new Map();let pvm=1e-9,pk=0,pt=0;for(const b of v)for(const[i,c]of b.cells)pm.set(i,(pm.get(i)||0)+c[0]+c[1]);pm.forEach((t,i)=>{if(t>pvm)pvm=t;if(t>pt){pt=t;pk=i}});if(S.vpo)pm.forEach((t,i)=>{x.globalAlpha=i===pk?.85:.4;x.fillStyle=i===pk?C.acc:C.mut;x.fillRect(0,Y(i)+1,t/pvm*(W-AX)*.2,Math.max(1,rh-2))});
+  if(S.ind.hvn){const tot=[...pm.values()].reduce((a,b)=>a+b,0)||1,pks=[];
+   pm.forEach((t,i)=>{let ok=t>=pvm*.45;for(let d=-2;d<=2&&ok;d++){if(d&&(pm.get(i+d)||0)>t)ok=false}if(ok)pks.push([i,t])});
+   pks.sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(([i,t])=>{const y=Y(i)+rh/2;x.globalAlpha=.75;x.strokeStyle=C.poc;x.lineWidth=1;x.setLineDash([6,4]);x.beginPath();x.moveTo(0,y);x.lineTo(W-AX,y);x.stroke();x.setLineDash([]);
+    const lb='HVN '+px(i)+' · '+(t/tot*100).toFixed(1)+'%',w=lb.length*6.7+12;x.font='600 11px '+MONO;x.globalAlpha=.93;x.fillStyle=C.poc;x.fillRect(W-AX-w-6,y-9,w,18);x.globalAlpha=1;x.fillStyle='#000';x.textAlign='left';x.fillText(lb,W-AX-w,y+4)})}
+  x.globalAlpha=.3}
  x.globalAlpha=1;
  v.forEach((b,n)=>{
   const bx=x0+n*BW,m=S.ind.imb?imb(b):{A:new Set(),B:new Set(),ra:[],rb:[]},p=prof(b),cc=b.c>=b.o?C.up:C.dn,cx0=bx+12,cw=BW-16,mid=cx0+cw/2;
@@ -464,7 +504,7 @@ function drawFP(){
   for(let i=b.l;i<=b.h;i++){
    const c=b.cells.get(i)||[0,0],y=Y(i),t=c[0]+c[1];
    if(y<-rh||y>H)continue;
-   if(t>0){x.globalAlpha=Math.min(.42,.04+.36*t/mx);x.fillStyle=c[1]>=c[0]?C.up:C.dn;x.fillRect(cx0,y+.5,cw,rh-1);x.globalAlpha=1}
+   if(t>0){x.globalAlpha=Math.min(.62,.1+.52*t/mx);x.fillStyle=c[1]>=c[0]?C.up:C.dn;x.fillRect(cx0+1,y+1.5,cw-2,rh-3);x.globalAlpha=1}
    if(m.A.has(i)){x.globalAlpha=.4;x.fillStyle=C.up;x.fillRect(mid,y+.5,cw/2,rh-1);x.globalAlpha=1}
    if(m.B.has(i)){x.globalAlpha=.4;x.fillStyle=C.dn;x.fillRect(cx0,y+.5,cw/2,rh-1);x.globalAlpha=1}
    if(c[0]>0&&BW>=70&&rh>=11){x.font=(m.B.has(i)?'700 ':'400 ')+fs+'px '+MONO;x.fillStyle=C.tx;x.textAlign='right';x.fillText(fq(c[0]),mid-4,y+rh/2+4)}
@@ -474,6 +514,8 @@ function drawFP(){
   if(S.ind.va){x.fillStyle=C.acc;x.fillRect(bx+9,Y(p.hi),2,(p.hi-p.lo+1)*rh)}
   x.fillStyle=C.up;m.ra.forEach(r=>x.fillRect(bx+BW-5,Y(r[1]),3,(r[1]-r[0]+1)*rh));
   x.fillStyle=C.dn;m.rb.forEach(r=>x.fillRect(bx+12,Y(r[1]),3,(r[1]-r[0]+1)*rh));
+  if(S.ind.abs&&b.cells.size){const tv=b.ask+b.bid;if(tv>=av/v.length*.8){const g2=(i,j)=>(b.cells.get(i)||[0,0])[j],lw=g2(b.l,0)+g2(b.l+1,0),hg=g2(b.h,1)+g2(b.h-1,1),bub=(val,cy,col)=>{const r=Math.min(19,Math.max(13,8+Math.sqrt(val/mx)*10));x.globalAlpha=.9;x.fillStyle=col;x.beginPath();x.arc(bx+BW/2,cy,r,0,7);x.fill();x.globalAlpha=1;x.strokeStyle='#fff';x.lineWidth=1;x.stroke();x.fillStyle='#fff';x.font='700 9.5px '+MONO;x.textAlign='center';x.fillText(fq(val),bx+BW/2,cy+3.5)};
+   if(lw>=tv*.28&&b.c-b.l>=2)bub(lw,Y(b.l)+rh+14,C.up);if(hg>=tv*.28&&b.h-b.c>=2)bub(hg,Y(b.h)-14,C.dn);x.lineWidth=1}}
  });
  const ly=Y(li)+rh/2;
  x.strokeStyle=C.acc;x.setLineDash([4,3]);x.lineWidth=1;x.beginPath();x.moveTo(0,ly);x.lineTo(W-AX,ly);x.stroke();x.setLineDash([]);
@@ -488,7 +530,7 @@ function drawFP(){
  x.fillStyle=C.bg;x.fillRect(W-AX,0,AX,H-FT);x.fillStyle=C.line;x.fillRect(W-AX,0,1,H);
  const st=Math.ceil(14/rh);x.font='11px '+MONO;x.fillStyle=C.mut;x.textAlign='left';
  for(let k=0;k<=nr;k+=st){const i=top-k;x.fillText(px(i),W-AX+7,Y(i)+rh/2+4)}
- {const lb=S.bars[S.bars.length-1],cu=!lb||lb.c>=lb.o,col=cu?C.up:C.dn,ty=Math.max(18,Math.min(H-FT-18,ly)),rem=lb?Math.max(0,Math.floor(((lb.k+1)*S.tf*1000-(Date.now()+(S.skew||0)))/1000)):0,p2=n=>String(n).padStart(2,'0'),cd=rem>=3600?Math.floor(rem/3600)+':'+p2(Math.floor(rem%3600/60))+':'+p2(rem%60):p2(Math.floor(rem/60))+':'+p2(rem%60),cw2=S.sym.length*7+14;
+ {const lb=S.bars[S.bars.length-1],cu=!lb||lb.c>=lb.o,col=C.acc,ty=Math.max(18,Math.min(H-FT-18,ly)),rem=lb?Math.max(0,Math.floor(((lb.k+1)*S.tf*1000-(Date.now()+(S.skew||0)))/1000)):0,p2=n=>String(n).padStart(2,'0'),cd=rem>=3600?Math.floor(rem/3600)+':'+p2(Math.floor(rem%3600/60))+':'+p2(rem%60):p2(Math.floor(rem/60))+':'+p2(rem%60),cw2=S.sym.length*7+14;
  x.font='600 11px '+MONO;x.textAlign='left';
  x.fillStyle=C.tx;x.fillRect(W-AX-cw2-3,ty-9,cw2,18);x.fillStyle=C.bg;x.fillText(S.sym,W-AX-cw2+4,ty+4);
  x.fillStyle=col;x.fillRect(W-AX,ty-17,AX,34);x.fillStyle='#fff';x.fillText(S.last.toLocaleString('en-US',{minimumFractionDigits:dec(),maximumFractionDigits:dec()}),W-AX+6,ty-3);x.font='500 10.5px '+MONO;x.fillText(cd,W-AX+6,ty+11)}
@@ -554,7 +596,7 @@ function hdr(){
  $('#dl').textContent=b?sg(b.ask-b.bid):'–';
  let c=0;for(const x of S.bars)c+=x.ask-x.bid;$('#cvd').textContent=S.bars.length?sg(c):'–';
  $('#rt').textContent=S.rate;$('#lt').textContent=S.lat<0?'–':S.lat+' ms';
- $('#sy2').textContent='#'+S.sym;$('#lots').textContent='Grupė '+tick()+(S.ad?' · auto':'');$('#mk').textContent=S.mkt==='fut'?'FUT':'SPOT';$('#livebtn').hidden=S.off===0;
+ $('#sy2').textContent='#'+S.sym;$('#lots').textContent='Grupė '+tick()+(S.ad?' · auto':'');$('#mk').textContent=S.mkt==='fut'?'FUT':'SPOT';$('#livebtn').hidden=S.off===0;syncTabs();
  const fm=n=>n>=1e6?(n/1e6).toFixed(2)+'M':(n/1e3).toFixed(0)+'k';
  $('#lq').textContent=S.mkt==='fut'&&S.mode==='live'?'$'+fm(S.liqL)+' / $'+fm(S.liqS):'–';
  $('#sb1').innerHTML='<span>'+S.sym+'</span><span>'+(S.mkt==='fut'?'USDT-M Futures':'Spot')+'</span><span>TF '+(TFS.find(t=>t[0]===S.tf)||[0,'?'])[1]+'</span><span>Grupė '+tick()+'</span><span>Imbalance '+S.R+':1</span><span>'+(S.hmsg||'')+'</span>';
@@ -582,11 +624,29 @@ function drawHM(){
  for(let k=1;k<nl;k++){x.fillText((hi-(hi-lo)*k/nl).toFixed(pd()),W-AX+7,H*k/nl+4)}
  const ly=Yp(S.last);x.fillStyle=C.acc;x.fillRect(W-AX,ly-9,AX,18);x.fillStyle='#fff';x.font='600 11px '+MONO;x.fillText(S.last.toFixed(pd()),W-AX+7,ly+4);
 }
+function drawPanes(){drawPane('pv','vol');drawPane('pd','delta');drawPane('cv','cvd')}
+function drawPane(id,k){
+ const[x,W,H]=fit($('#'+id));x.clearRect(0,0,W,H);if(H<12)return;
+ const{v,x0}=lay(W);if(!v.length)return;
+ let vals,lo,hi;
+ if(k==='vol'){vals=v.map(b=>b.ask+b.bid);lo=0;hi=Math.max(...vals)||1}
+ else if(k==='delta'){vals=v.map(b=>b.ask-b.bid);hi=Math.max(...vals.map(Math.abs))||1;lo=-hi}
+ else{let a=0;for(let i=0;i<S.vs;i++)a+=S.bars[i].ask-S.bars[i].bid;vals=v.map(b=>a+=b.ask-b.bid);lo=Math.min(...vals);hi=Math.max(...vals);const p=(hi-lo)*.12||1;lo-=p;hi+=p}
+ const T=8,B=H-6,Yv=t=>B-(t-lo)/(hi-lo)*(B-T);
+ x.fillStyle=C.line;x.globalAlpha=.6;[0,.5,1].forEach(f=>x.fillRect(0,Math.round(T+f*(B-T)),W-AX,1));x.globalAlpha=1;
+ if(k==='cvd'){x.strokeStyle=C.tx;x.lineWidth=1.4;x.beginPath();vals.forEach((t,i)=>{const px=x0+i*BW+BW/2;i?x.lineTo(px,Yv(t)):x.moveTo(px,Yv(t))});x.stroke()}
+ else vals.forEach((t,i)=>{const bw=Math.max(1,BW*.7),px=x0+i*BW+(BW-bw)/2,y0=k==='vol'?B:Yv(0),y1=Yv(t);x.globalAlpha=k==='vol'?.5:.85;x.fillStyle=k==='vol'?C.mut:(t>=0?C.up:C.dn);x.fillRect(px,Math.min(y0,y1),bw,Math.max(1,Math.abs(y1-y0)));x.globalAlpha=1});
+ x.fillStyle=C.bg;x.fillRect(W-AX,0,AX,H);x.fillStyle=C.line;x.fillRect(W-AX,0,1,H);
+ x.font='11px '+MONO;x.fillStyle=C.mut;x.textAlign='left';
+ [[hi,T+9],[(hi+lo)/2,(T+B)/2+4],[lo,B-2]].forEach(([t,y])=>x.fillText((t<0?'-':'')+fq(Math.abs(t)),W-AX+7,y));
+ x.fillStyle=C.tx;x.font='600 11px system-ui,sans-serif';x.fillText({vol:'Volume',delta:'Delta',cvd:'CVD'}[k],10,15);
+ if(S.mx>=0&&S.mx<W-AX){x.strokeStyle=C.mut;x.setLineDash([3,3]);x.beginPath();x.moveTo(S.mx,0);x.lineTo(S.mx,H);x.stroke();x.setLineDash([])}
+}
 let t2=0,t3=0;
 function loop(ts){
  requestAnimationFrame(loop);
  if(S.cd){colors();S.cd=0}
- if(S.dirty){S.dirty=0;drawFP();drawCVD()}
+ if(S.dirty){S.dirty=0;drawFP();drawPanes()}
  if(ts-t3>250){t3=ts;snap()}
  if(ts-t2>150){t2=ts;drawDOM();drawTape();drawVP();drawHM();hdr()}
 }
@@ -657,6 +717,11 @@ $('#themes').onclick=e=>{const b=e.target.closest('button');if(b)applyTheme(b.da
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.tm==='auto')applyTheme('auto')});
 try{$('#introT').checked=localStorage.getItem('fd_intro')!=='0'}catch(e){$('#introT').checked=true}
 $('#introT').onchange=e=>{try{localStorage.setItem('fd_intro',e.target.checked?'1':'0')}catch(x){}};
+function syncTabs(){const m=document.querySelector('main'),st={fp:!S.cm,vp:!!S.vpo,dl:!m.classList.contains('nopd'),cv:!m.classList.contains('nocv'),ob:!m.classList.contains('ns')};document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',!!st[b.dataset.k]))}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,m=document.querySelector('main');
+ if(k==='fp'){S.cm=0;$('#ctype').classList.remove('on')}else if(k==='vp')S.vpo=S.vpo?0:1;else if(k==='dl')m.classList.toggle('nopd');else if(k==='cv')m.classList.toggle('nocv');else if(k==='ob')m.classList.toggle('ns');
+ syncTabs();S.dirty=1};
+$('#lt').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)$('#bxh').click();else toast('Piešimo įrankiai bus pridedami vliau','')};
 let tm0='dark';try{tm0=localStorage.getItem('fd_theme')||'dark'}catch(e){}
 applyTheme(tm0);
 tbTf();
